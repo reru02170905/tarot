@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>タロット＆オラクルリーディング（完全版）</title>
+  <title>タロット＆オラクル恋愛リーディング（YouTube風・完全版）</title>
   <style>
     :root {
       --bg: #111018;
@@ -11,16 +11,17 @@
       --border: #35314d;
       --text: #f4f2fb;
       --muted: #b3abcf;
-      --accent: #8b5cf6;
+      --accent: #ec4899;
+      --accent-2: #8b5cf6;
       --oracle: #2dd4bf;
     }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 36px auto;
-      padding: 0 16px 72px;
-      background: var(--bg);
+      padding: 0 16px 80px;
+      background: radial-gradient(circle at top, #22162f 0%, var(--bg) 55%);
       color: var(--text);
     }
     h1 { margin: 0 0 6px; font-size: 1.7rem; }
@@ -31,7 +32,7 @@
       border-radius: 14px;
       border: 1px solid var(--border);
     }
-    label { display: block; font-size: 0.92rem; color: #dcd4fa; }
+    label { display: block; font-size: 0.92rem; color: #f5d0fe; }
     input[type="text"] {
       width: 100%;
       padding: 11px 13px;
@@ -47,32 +48,33 @@
       padding: 10px 18px;
       border: 0;
       border-radius: 9px;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       font-weight: 600;
       cursor: pointer;
     }
     button:hover { filter: brightness(1.08); }
     button.secondary { background: #2c3548; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .theme-banner {
       margin-top: 22px;
       padding: 12px 16px;
       border-radius: 10px;
-      background: #191626;
+      background: #1e1629;
       border-left: 4px solid var(--accent);
-      color: #e9e3ff;
+      color: #fce7f3;
       display: none;
     }
     .section-title {
       margin: 28px 0 12px;
       font-size: 1.05rem;
-      color: #dcd4fa;
+      color: #f5d0fe;
       border-bottom: 1px solid #2d2944;
       padding-bottom: 6px;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .label { text-align: center; font-size: 0.86rem; color: #c4bce6; margin-bottom: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .label { text-align: center; font-size: 0.86rem; color: #d8b4fe; margin-bottom: 6px; }
 
     /* 3Dめくり */
     .scene { perspective: 1100px; }
@@ -92,7 +94,7 @@
       -webkit-backface-visibility: hidden;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
     }
     .face-front { transform: rotateY(180deg); }
     .face-front.is-reversed svg { transform: rotate(180deg); }
@@ -108,18 +110,18 @@
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
     .caption.visible { opacity: 1; transform: translateY(0); }
-    .meta { font-size: 0.88rem; font-weight: 700; color: #d8ceff; margin-bottom: 4px; }
+    .meta { font-size: 0.9rem; font-weight: 700; color: #f9a8d4; margin-bottom: 6px; }
     .oracle-meta { color: #99f6e4; }
-    p { margin: 0; line-height: 1.65; font-size: 0.93rem; color: #e8e4f7; }
+    p { margin: 0; line-height: 1.72; font-size: 0.93rem; color: #ede9fe; }
   </style>
 </head>
 <body>
-  <h1>タロット＆オラクルリーディング</h1>
-  <div class="sub">全78枚タロット（過去・現在・未来＋補足＋アドバイス）＆ オラクルカード20枚｜クリックでめくる</div>
+  <h1>タロット＆オラクル恋愛リーディング</h1>
+  <div class="sub">全78枚タロット（過去・現在・未来＋補足＋アドバイス）＆ オラクル20枚｜YouTube恋愛リーディング風</div>
 
   <form id="reading-form">
-    <label for="question">占いたいテーマ・質問（任意）</label>
-    <input id="question" name="question" type="text" placeholder="例：来月のプロジェクトの進め方、今の人間関係">
+    <label for="question">占いたい恋愛テーマ・お相手との関係（任意）</label>
+    <input id="question" name="question" type="text" placeholder="例：片思いの彼の本音、復縁の可能性、今の連絡頻度">
     <div class="actions">
       <button type="submit">山札をシャッフルして引く</button>
       <button type="button" class="secondary" id="reveal-all" disabled>すべてめくる</button>
@@ -135,63 +137,63 @@
     <div class="section-title">補足カード＆アドバイスカード</div>
     <div id="extra-grid" class="grid-2"></div>
 
-    <div class="section-title">オラクルカード</div>
+    <div class="section-title">オラクルカード（締めくくりメッセージ）</div>
     <div id="oracle-grid" class="grid-2"></div>
   </div>
 
   <script>
     const MAJOR_ARCANA = [
-      ["0", "愚者 (The Fool)", "✦", "新しい始まり、自由、直感、未知への一歩。", "無計画、注意散漫、足元すくわれ注意。"],
-      ["I", "魔術師 (The Magician)", "∞", "創造力、実行力、スキルの発揮、好機。", "優柔不断、空回り、技巧に頼りすぎ。"],
-      ["II", "女教皇 (The High Priestess)", "☽", "洞察力、静観、内なる声、秘密。", "感情的、表面的な判断、孤立。"],
-      ["III", "女帝 (The Empress)", "✿", "豊かさ、愛情、育成、心地よさ。", "過保護、停滞、贅沢のしすぎ。"],
-      ["IV", "皇帝 (The Emperor)", "▣", "統率力、安定、責任、現実的な基盤。", "頑固、支配的、柔軟性の欠如。"],
-      ["V", "法王 (The Hierophant)", "☥", "伝統、助言、学び、信頼関係。", "形式ばる、盲信、常識にとらわれる。"],
-      ["VI", "恋人 (The Lovers)", "♡", "選択、調和、共感、魅力。", "迷い、不協和音、目先の快楽。"],
-      ["VII", "戦車 (The Chariot)", "▲", "前進、勝利、強い意志、突破力。", "暴走、焦り、方向性のズレ。"],
-      ["VIII", "力 (Strength)", "☀", "忍耐、優しさ、内なる強さ、受容。", "自信喪失、イライラ、無理な抑圧。"],
-      ["IX", "隠者 (The Hermit)", "✧", "探求、ひとり時間、助言、慎重さ。", "閉鎖的、現実逃避、孤立感。"],
-      ["X", "運命の輪 (The Wheel of Fortune)", "◎", "転機、チャンス、流れに乗る、好機。", "停滞、タイミングのズレ、想定外。"],
-      ["XI", "正義 (The Justice)", "⚖", "公平、バランス、決断、因果応報。", "偏り、不公平、優柔不断。"],
-      ["XII", "吊るされた男 (The Hanged Man)", "▽", "視点転換、待機、受容、学び。", "徒労、停滞、犠牲感。"],
-      ["XIII", "死神 (The Death)", "☾", "区切り、再生、手放し、変化。", "執着、変化への恐れ、引きずり。"],
-      ["XIV", "節制 (The Temperance)", "◈", "調和、調整、回復、中庸。", "極端、浪費、リズムの乱れ。"],
-      ["XV", "悪魔 (The Devil)", "⬟", "執着、誘惑、束縛、強い欲求。", "解放の兆し、依存からの脱却、誤解。"],
-      ["XVI", "塔 (The Tower)", "⚡", "急展開、気づき、刷新、崩壊と再構築。", "じわじわした変化、恐れ、回避。"],
-      ["XVII", "星 (The Star)", "★", "希望、癒やし、インスピレーション、見通し。", "落胆、理想が高すぎる、疲れ。"],
-      ["XVIII", "月 (The Moon)", "◐", "不安、曖昧さ、夢、潜在意識。", "誤解が解ける、霧が晴れる、現実直視。"],
-      ["XIX", "太陽 (The Sun)", "☼", "成功、祝福、明朗さ、活力。", "一時的な曇り、エネルギー不足、照れ隠し。"],
-      ["XX", "審判 (The Judgement)", "♪", "目覚め、再評価、復活、決着。", "後悔、決断の先延ばし、停滞。"],
-      ["XXI", "世界 (The World)", "◯", "完成、達成、統合、次のステージ。", "未完、あと一歩、マンネリ。"]
+      ["0", "愚者 (The Fool)", "✦", "新しい恋の始まり、自然体", "気まぐれ、勢いすぎ"],
+      ["I", "魔術師 (The Magician)", "∞", "主導権、アプローチの好機", "駆け引き過多、迷い"],
+      ["II", "女教皇 (The High Priestess)", "☽", "静かな惹かれ合い、直感", "深読み、心のシャッター"],
+      ["III", "女帝 (The Empress)", "✿", "愛され運、包容力、幸福感", "尽くしすぎ、甘えの重さ"],
+      ["IV", "皇帝 (The Emperor)", "▣", "誠実さ、リード、安心感", "頑固、主導権争い"],
+      ["V", "法王 (The Hierophant)", "☥", "信頼、王道の縁、助言", "常識しばり、形式化"],
+      ["VI", "恋人 (The Lovers)", "♡", "両想い、強い共鳴、選択", "優柔不断、比較グセ"],
+      ["VII", "戦車 (The Chariot)", "▲", "突破力、急接近、情熱", "暴走、温度差の見落とし"],
+      ["VIII", "力 (Strength)", "☀", "受容、寄り添い、芯の強さ", "嫉妬、自己否定"],
+      ["IX", "隠者 (The Hermit)", "✧", "距離感の整理、本音の確認", "孤立、決めつけ"],
+      ["X", "運命の輪 (The Wheel of Fortune)", "◎", "再会、転機、タイミング", "焦り、待ちきれなさ"],
+      ["XI", "正義 (The Justice)", "⚖", "対等な愛、誠実な決断", "貸し借り計算、厳しすぎ"],
+      ["XII", "吊るされた男 (The Hanged Man)", "▽", "視点転換、待つ時間、受容", "犠牲感、報われなさ"],
+      ["XIII", "死神 (The Death)", "☾", "区切り、リセット、再生", "未練、変化への恐れ"],
+      ["XIV", "節制 (The Temperance)", "◈", "調和、心地よいリズム", "極端な距離感、波"],
+      ["XV", "悪魔 (The Devil)", "⬟", "強い惹かれ合い、執着", "依存からの解放、疑念"],
+      ["XVI", "塔 (The Tower)", "⚡", "急展開、本音の露呈", "違和感の放置、恐れ"],
+      ["XVII", "星 (The Star)", "★", "希望、癒やし、憧れ", "理想が高すぎ、疲れ"],
+      ["XVIII", "月 (The Moon)", "◐", "不安、揺れる心、秘密", "誤解が解ける、霧晴れ"],
+      ["XIX", "太陽 (The Sun)", "☼", "成就、明るい好意、祝福", "照れ隠し、エネルギー切れ"],
+      ["XX", "審判 (The Judgement)", "♪", "復縁、再連絡、答え合わせ", "後悔、先延ばし"],
+      ["XXI", "世界 (The World)", "◯", "結びつき、完成、次の段階", "あと一歩、マンネリ"]
     ];
 
     const SUITS = [
-      ["ワンド (Wands)", "W", "#f59e0b", "情熱・行動", "停滞・空回り"],
-      ["カップ (Cups)", "C", "#38bdf8", "感情・縁", "過敏・すれ違い"],
-      ["ソード (Swords)", "S", "#cbd5e1", "思考・決断", "混乱・言葉の棘"],
-      ["ペンタクル (Pentacles)", "P", "#34d399", "現実・成果", "浪費・固執"]
+      ["ワンド (Wands)", "W", "#f59e0b", "ときめき・行動", "空回り・焦り"],
+      ["カップ (Cups)", "C", "#38bdf8", "愛情・共感", "深読み・すれ違い"],
+      ["ソード (Swords)", "S", "#cbd5e1", "連絡・言葉", "誤解・言葉のトゲ"],
+      ["ペンタクル (Pentacles)", "P", "#34d399", "将来性・安心感", "条件しばり・停滞"]
     ];
 
     const RANKS = [
-      ["エース", "A", "芽生え・起点", "停滞・空振り"],
-      ["2", "2", "両立・選択", "迷い・不均衡"],
-      ["3", "3", "広がり・協力", "遅延・孤立"],
-      ["4", "4", "安定・休息", "閉塞・守りすぎ"],
-      ["5", "5", "摩擦・試練", "和解・立て直し"],
-      ["6", "6", "支援・循環", "見返り・不公平"],
-      ["7", "7", "防衛・粘り", "消耗・妥協"],
-      ["8", "8", "加速・集中", "焦り・空転"],
-      ["9", "9", "警戒・蓄積", "疑心・疲労"],
-      ["10", "10", "重責・到達", "限界・手放し"],
-      ["ペイジ", "Pg", "知らせ・好奇心", "未熟・気まぐれ"],
-      ["ナイト", "Kn", "突進・追求", "無鉄砲・短気"],
-      ["クイーン", "Qn", "成熟・受容", "感情的・依存"],
-      ["キング", "Kg", "統括・信頼", "独善・硬直"]
+      ["エース", "A", "恋の芽生え", "一歩目が重い"],
+      ["2", "2", "気持ちの重なり", "迷い・天秤"],
+      ["3", "3", "進展・共有", "外野・距離ズレ"],
+      ["4", "4", "休息・安定", "マンネリ・守り"],
+      ["5", "5", "摩擦・本音", "意地・こじれ"],
+      ["6", "6", "優しさの循環", "見返り・美化"],
+      ["7", "7", "防衛・芯の強さ", "警戒心・抱え込み"],
+      ["8", "8", "急加速・返信", "空転・既読待ち"],
+      ["9", "9", "手応え・基準", "疑心暗鬼・疲労"],
+      ["10", "10", "区切り・着地", "限界・背負いすぎ"],
+      ["ペイジ", "Pg", "素直な好意", "気まぐれ・言葉足らず"],
+      ["ナイト", "Kn", "一直線のアプローチ", "落差・突っ走り"],
+      ["クイーン", "Qn", "成熟した愛", "感情の波・過保護"],
+      ["キング", "Kg", "誠実なリード", "上から目線・頑固"]
     ];
 
     const ORACLE_CARDS = [
       { name: "静寂の湖面", glyph: "≈", message: "今は答えを急がず、水面が落ち着くのを待つと本質が見えます。" },
-      { name: "夜明けのコンパス", glyph: " Compass", message: "完璧な地図がなくても、最初の1度だけ北へ合わせて歩き出しましょう。" },
+      { name: "夜明けのコンパス", glyph: "🧭", message: "完璧な地図がなくても、最初の1度だけ北へ合わせて歩き出しましょう。" },
       { name: "古い鍵", glyph: "⚷", message: "すでに持っている経験や人脈の中に、今回の突破口があります。" },
       { name: "風に乗る種", glyph: "❀", message: "手放したものは消えるのではなく、別の場所で芽吹く準備をしています。" },
       { name: "灯台の光", glyph: "☀", message: "周囲を照らそうとしすぎず、自分の足元を照らすことで道標になります。" },
@@ -212,30 +214,122 @@
       { name: "開かれた扉", glyph: "▯", message: "「断る」「選ぶ」という主体的な決断が、次の扉を開きます。" }
     ];
 
+    const POSITION_TONE = {
+      "過去": "ふたりが歩んできた経緯や、恋のきっかけになった土台を見ていきます。",
+      "現在": "いまお互いの心の距離や、連絡・空気感のリアルな温度感です。",
+      "未来": "この流れのまま進んだときに迎える、ふたりの関係性の着地点です。",
+      "補足カード": "表には出にくいお相手の本音や、恋の鍵を握る裏事情を照らします。",
+      "アドバイスカード": "この恋をいい方向へ動かすために、今日できるやさしい選択です。"
+    };
+
+    const EXTRA_LOVE_ROLE = {
+      "補足カード": {
+        prefix: "【裏側の本音・伏線】",
+        lead: "表のカードだけでは見えにくいお相手の温度感や、この恋の鍵を握る背景です。"
+      },
+      "アドバイスカード": {
+        prefix: "【恋を動かす次の一手】",
+        lead: "いまのあなたに一番やさしい、関係を進展させるための行動ヒントです。"
+      }
+    };
+
+    const SUIT_LOVE_META = {
+      "ワンド (Wands)": { label: "火・情熱・アプローチ", upBase: "惹かれ合う熱量や行動のサイン", revBase: "空回り・温度差・焦りのサイン" },
+      "カップ (Cups)": { label: "水・愛情・本音・ご縁", upBase: "心が通い合うあたたかい流れ", revBase: "深読み・すれ違い・満たされなさ" },
+      "ソード (Swords)": { label: "風・連絡・言葉・距離感", upBase: "本音のすり合わせや決断のとき", revBase: "言葉のトゲ・誤解・考えすぎ" },
+      "ペンタクル (Pentacles)": { label: "地・安心感・将来性・誠実さ", upBase: "現実的な結びつきや信頼の蓄積", revBase: "条件へのこだわり・停滞・重さ" }
+    };
+
+    const MINOR_LOVE_RANKS = {
+      "エース": { up: "恋の芽生えや新しいトキメキのスタート。最初の一言や小さなきっかけが追い風になります。", rev: "気持ちはあるのに一歩目が重いとき。完璧なタイミングを待つより、まずは空気をほぐして。" },
+      "2": { up: "視線が合う・気持ちが重なるデュエットのカード。ふたりのペースをすり合わせる余地があります。", rev: "迷いや天秤にかけている感覚が出やすいサイン。曖昧なまま放置せず、本音を小さく確認を。" },
+      "3": { up: "進展・楽しい共有・恋が育つ広がりのカード。会話やデートなど「一緒に味わう時間」が鍵です。", rev: "第三者の目線や三角関係・距離感のズレに注意。外の情報より、ふたりだけの実感を選んで。" },
+      "4": { up: "ホッとできる安定と休息のカード。無理に動かなくても、安心できる土台が守られています。", rev: "マンネリや心のシャッターが下りやすいとき。守りに入りすぎず、少しだけ風を通してみて。" },
+      "5": { up: "小さな摩擦や言い合いから本音が見えるカード。ぶつかったあとに、かえって距離が縮まることも。", rev: "勝ち負けや意地を張るとこじれやすい暗示。正しさより「仲直りしたい」という気持ちを前に。" },
+      "6": { up: "優しさの循環・懐かしいご縁・救済のカード。過去の思い出や気遣いが、今の恋を支えてくれます。", rev: "見返りを求めたり、過去を美化しすぎたりしやすいとき。「今どう向き合うか」に軸を戻そう。" },
+      "7": { up: "自分の想いや立場を守り抜くカード。簡単には揺がない芯の強さが、魅力として伝わります。", rev: "警戒心が強すぎて壁を作りやすいサイン。全部を一人で抱え込まず、弱音も少しだけ共有を。" },
+      "8": { up: "返信・展開・気持ちが加速するスピード感！迷いが晴れて、一気に流れが動き出す暗示です。", rev: "急ぎすぎて空回りしたり、既読待ちで心が落ち着かなかったりするとき。呼吸を整えてOK。" },
+      "9": { up: "手応えや防衛ラインを固めるカード。自分なりの基準ができたぶん、軽率な恋には流されません。", rev: "疑心暗鬼や疲れが溜まりやすいタイミング。「どうせ」と先回りする前に、事実を確かめて。" },
+      "10": { up: "ひとつの区切りや大きな重荷の着地。抱えてきた恋の課題が、次の形へ移る節目です。", rev: "義務感や限界を抱えたまま頑張りすぎているサイン。背負いすぎている役割を降ろしていいよ。" },
+      "ペイジ": { up: "素直な好奇心・短いメッセージ・初々しい好意。飾らない一言が恋の扉を開きます。", rev: "気まぐれや言葉足らずが出やすいとき。相手の反応をうかがいすぎず、穏やかなトーンで。" },
+      "ナイト": { up: "一直線に近づく情熱と行動力！会いたい・伝えたいという熱が、空気を動かします。", rev: "押しては引くの落差が大きくなりやすい暗示。勢いだけで突っ込まず、相手の余白も尊重して。" },
+      "クイーン": { up: "深い受容と成熟した愛。あなたの落ち着きと優しさが、お相手の心を丸ごと包みます。", rev: "感情の波に飲まれたり、過保護になったりしやすいとき。まずは自分の機嫌を一番に取って。" },
+      "キング": { up: "頼もしさ・覚悟・誠実なリード。関係に安心感をもたらす、大人なエネルギーが満ちています。", rev: "頑固さや上から目線が出やすいサイン。コントロールしようとするより、聞く姿勢を大切に。" }
+    };
+
+    const MAJOR_LOVE_YOUTUBE = {
+      "愚者 (The Fool)": { up: "肩書きや過去の恋の枠を外して、まっさらな気持ちで惹かれ合えるタイミング。自然体のあなたが一番魅力的です。", rev: "勢いで気持ちをぶつけたり、気まぐれに見えたりしやすいとき。恋のワクワクは残しつつ、相手の事情も少し確認を。" },
+      "魔術師 (The Magician)": { up: "恋を動かす主導権はあなたの手に。連絡のきっかけ作りや誘い方など、魅力を伝えるチャンスです。", rev: "駆け引きや見せ方に迷いが出やすいサイン。盛り上げようとするより、一番自然に出せる魅力を1つに絞って。" },
+      "女教皇 (The High Priestess)": { up: "言葉は少なくても、静かな惹かれ合いや精神的なつながりが育つカード。焦って迫らなくて大丈夫。", rev: "不安から探りを入れたくなったり、心が閉じたりしやすいとき。SNSや推測より、落ち着いた時間を優先。" },
+      "女帝 (The Empress)": { up: "愛され運・魅力・包容力がぐっと高まるカード。一緒にいてホッとする空気が恋を深めます。", rev: "尽くしすぎて自分がすり減ったり、甘えが重くなったりする暗示。「してもらう」余白も作ってみて。" },
+      "皇帝 (The Emperor)": { up: "誠実さや頼もしさが軸になる恋。曖昧だった関係に輪郭が出たり、安心できるリードが生まれたりします。", rev: "主導権争いや頑固さが出やすいとき。相手を動かそうとするより、自分のスタンスを穏やかに示すのが◎。" },
+      "法王 (The Hierophant)": { up: "共通の知人・学び・王道のデートなど、信頼を積み重ねるほど進展する流れ。誠実な言葉が刺さります。", rev: "「世間の恋愛像」や常識に縛られすぎているかも。ふたりにとって心地よい距離感を基準にしてOK。" },
+      "恋人 (The Lovers)": { up: "両想い・強い共鳴・大切な選択のカード。理屈よりも「この人と一緒にいたい」という本音が答えです。", rev: "迷いや比較、優柔不断が出やすいタイミング。曖昧なまま抱えるより、本音の納得を優先して。" },
+      "戦車 (The Chariot)": { up: "片思いの突破や距離を縮めるスピード感！迷いを振り切って一歩踏み出すと流れが変わります。", rev: "突っ走りすぎて相手が置いてけぼりになるかも。熱量は高めつつ、相手の温度感も合わせてみて。" },
+      "力 (Strength)": { up: "追いかけるより、受け止める強さが恋を育てるカード。あなたの優しさはお相手の中でちゃんと残っています。", rev: "嫉妬や自己肯定感の低下が出やすいとき。相手を試す言動を手放して、まずは深呼吸を。" },
+      "隠者 (The Hermit)": { up: "少し距離を置くことで、本当に求めている愛や相手への気持ちがクリアになる時間。焦らないでOK。", rev: "殻にこもりすぎて「脈なしかも」と決めつけやすいサイン。完全な遮断ではなく、ひと言の挨拶くらいは残して。" },
+      "運命の輪 (The Wheel of Fortune)": { up: "再会・タイミングの一致・急接近の転機！連絡が来たり偶然会ったり、流れに乗るサインが出ています。", rev: "「まだ進展しない」と焦りやすい停滞期。無理にこじ開けるより、次の波が来るまで自分を整えて。" },
+      "正義 (The Justice)": { up: "ギブ＆テイクのバランスが整う恋。誠実に向き合ってきた人ほど、納得感のある返答や関係を得られます。", rev: "貸し借りや過去の不満を数えやすいとき。裁くより「これからどうしたいか」に焦点を戻してみて。" },
+      "吊るされた男 (The Hanged Man)": { up: "進展がゆっくりでも、内側で絆が熟していく待ち時間。視点を変えると相手の優しさに気づけます。", rev: "報われない健気さに疲れてしまう暗示。「見返り待ちの我慢」を手放すと、心がふっと軽くなります。" },
+      "死神 (The Death)": { up: "片思いの区切り・復縁前のリセット・関係の再定義。古いパターンを手放すことで新しい愛が入ります。", rev: "未練や執着を引きずりやすいサイン。全部を断ち切れなくても、まずは「期待しすぎるクセ」を卒業しよう。" },
+      "節制 (The Temperance)": { up: "連絡頻度も感情もほどよく調和する、穏やかで長続きしやすい恋。焦らず育てるほど深まります。", rev: "極端な距離感（べったり or 突き放し）になりやすいとき。腹八分目のやり取りを意識してみて。" },
+      "悪魔 (The Devil)": { up: "抗えない惹かれ合い・執着・秘密の恋のテーマ。依存に気づけた瞬間、対等な愛へ切り替わります。", rev: "重たい束縛や疑心暗鬼から抜け出す兆し。不安ベースの関係なら、自分の尊厳を守る選択を。" },
+      "塔 (The Tower)": { up: "想定外の告白・価値観の激変・建前が崩れる出来事。壊れたあとに、本音だけの関係が残ります。", rev: "小さな違和感を見ないふりしているかも。大きな衝突になる前に、本音をすり合わせておくと安心。" },
+      "星 (The Star)": { up: "憧れ・癒やし・希望が灯るカード。届かないと思っていた恋にも、やさしい光が差し込みます。", rev: "理想が高すぎて現実の相手とズレやすいとき。完璧な恋愛像より、今ある小さなぬくもりを大切に。" },
+      "月 (The Moon)": { up: "相手の気持ちが読めず、妄想や不安が膨らみやすい時期。夜に送る長文や決めつけは少し控えて。", rev: "モヤモヤの霧が晴れていくサイン。誤解が解けたり、隠れていた本音が見えたりしてスッキリします。" },
+      "太陽 (The Sun)": { up: "恋の成就・笑顔・わかりやすい好意！隠し事のないあたたかさで、ふたりの距離が一気に縮まります。", rev: "照れ隠しや疲れで素直になれないとき。無理に明るく振る舞わなくてOK、短くても本音を伝えて。" },
+      "審判 (The Judgement)": { up: "復縁・再連絡・気持ちの答え合わせのカード。過去の経験を踏まえたうえで、もう一度選び直せます。", rev: "後悔にとらわれたり、返事を先延ばしにしたりしやすいサイン。今のあなたの心で結論を出そう。" },
+      "世界 (The World)": { up: "両想いの完成・結びつき・次のステージへ進むカード。ふたりの間に確かな安心感が満ちていきます。", rev: "あと一歩で噛み合わない・マンネリを感じやすいとき。日常に小さな新鮮さを足すと着地します。" }
+    };
+
+    const ORACLE_LOVE_YOUTUBE = {
+      "静寂の湖面": { headline: "静寂の湖面 — まずは心を落ち着かせて", body: "今は答えを急がず、水面が落ち着くのを待つと本質が見えます。返信の速さや相手の沈黙に揺れすぎず、まずはあなたの呼吸を整えてくださいね。" },
+      "夜明けのコンパス": { headline: "夜明けのコンパス — 最初の1度だけ北へ", body: "完璧な地図がなくても、最初の1度だけ北へ合わせて歩き出しましょう。恋のゴールを決めきらなくても、心地よい方向へ一歩踏み出せば十分です。" },
+      "古い鍵": { headline: "古い鍵 — すでに持っているご縁と経験", body: "すでに持っている経験や人脈の中に、今回の突破口があります。無理に新しい武器を探すより、これまでの誠実さや縁を見直してみて。" },
+      "風に乗る種": { headline: "風に乗る種 — 手放しは次なる芽吹き", body: "手放したものは消えるのではなく、別の場所で芽吹く準備をしています。執着をゆるめた瞬間に、新しいときめきや進展が入ってくることも。" },
+      "灯台の光": { headline: "灯台の光 — まずは自分の足元を照らす", body: "周囲を照らそうとしすぎず、自分の足元を照らすことで道標になります。相手に合わせすぎる恋より、あなたが安心できる軸を保って。" },
+      "鏡の泉": { headline: "鏡の泉 — 恋はあなたの価値観を映す", body: "外側の出来事は、今のあなたが大切にしたい価値観を映しています。お相手の態度から、自分が本当に望む愛の形に気づいてあげましょう。" },
+      "木漏れ日のベンチ": { headline: "木漏れ日のベンチ — 休むことも前進", body: "休むことは後退ではありません。回復も立派な進行です。恋の駆け引きに疲れたら、一度ベンチで一息ついてOK。" },
+      "共鳴する鐘": { headline: "共鳴する鐘 — 心地よいリズムを大切に", body: "無理に合わせるより、心地よいリズムを刻む相手と歩調を合わせましょう。背伸びして繋ぐ縁より、自然体で響き合う感覚を信じて。" },
+      "砂時計の余白": { headline: "砂時計の余白 — 納得感を優先して", body: "期限よりも「納得感」を優先してよいタイミングです。焦って白黒をつけるより、ふたりの心が追いつく余白を残しましょう。" },
+      "翡翠の橋": { headline: "翡翠の橋 — 違いをつなぐ架け橋", body: "対立しているように見える二つの要素は、橋渡しできます。温度差や価値観の違いも、歩み寄る言葉ひとつで味方に変わります。" },
+      "深海の真珠": { headline: "深海の真珠 — 見えない優しさが実る", body: "目立たない努力や我慢が、あとから確かな価値に変わります。すぐ反応がなくても、あなたの誠実さはちゃんと届いています。" },
+      "渡り鳥の隊列": { headline: "渡り鳥の隊列 — ひとりで抱え込まない", body: "ひとりで抱え込まず、役割を分担すると一気に進みます。恋愛の悩みも友人や信頼できる声に少し預けると、視界が晴れます。" },
+      "雨上がりの虹": { headline: "雨上がりの虹 — すれ違いのあとの光", body: "痛みを伴った出来事のあとに、新しい視点が定着します。モヤモヤした夜を抜けたあとにこそ、本音で笑い合える朝が来ます。" },
+      "琥珀の記憶": { headline: "琥珀の記憶 — 過去の恋を今の自分用に更新", body: "過去の成功パターンを一度棚卸しし、今の自分用に更新しましょう。昔の不安や癖をそのまま持ち込まなくて大丈夫です。" },
+      "双子の炎": { headline: "双子の炎 — 本音と行動が重なるとき", body: "本音と行動が一致したとき、迷いは自然と消えていきます。強がりや遠慮を少し減らして、素直な気持ちを灯してみて。" },
+      "石畳の道標": { headline: "石畳の道標 — 小さな習慣が恋を守る", body: "派手な裏技より、毎日続けられる小さなルールが勝ちます。丁寧な挨拶や無理のない連絡など、続けられる形が一番強い。" },
+      "星屑の羅針盤": { headline: "星屑の羅針盤 — 違和感のサインをメモ", body: "直感の違和感は無視しないで。小さなサインをメモしておきましょう。ときめきと同じくらい、心がザワつく感覚も大切な道標。" },
+      "芽吹く苔": { headline: "芽吹く苔 — 静かに育つ生命力", body: "条件が厳しく見えても、生命力は静かに育っています。動きが小さく見えても、ふたりの関係は水面下でちゃんと育ち中。" },
+      "銀の糸車": { headline: "銀の糸車 — 点と点がつながる", body: "点在していた出来事や会話が、あとで一本の線につながります。いま意味がわからなくても、無駄だったやり取りはありません。" },
+      "開かれた扉": { headline: "開かれた扉 — 選ぶ決断が未来を開く", body: "「断る」「選ぶ」という主体的な決断が、次の扉を開きます。待たされるだけの恋から、あなたが選ぶ恋へシフトしていきましょう。" }
+    };
+
     function buildTarotDeck() {
       const deck = [];
       for (const [num, name, glyph, upright, reversed] of MAJOR_ARCANA) {
-        deck.push({ kind: "major", badge: num, glyph, accent: "#c084fc", name, upright, reversed });
+        deck.push({ kind: "major", badge: num, glyph, accent: "#e879f9", name, upright, reversed });
       }
       for (const [suitName, code, color, suitUp, suitRev] of SUITS) {
         for (const [rankName, shortRank, rankUp, rankRev] of RANKS) {
           deck.push({
             kind: "minor",
+            suitName,
+            rankName,
             badge: `${code}-${shortRank}`,
             glyph: code,
             accent: color,
             name: `${suitName}の${rankName}`,
-            upright: `${rankUp}。${suitUp}のテーマが噛み合う。`,
-            reversed: `${rankRev}。${suitRev}に注意が必要。`
+            upright: `${rankUp}・${suitUp}`,
+            reversed: `${rankRev}・${suitRev}`
           });
         }
       }
-      return deck; // 全78枚
+      return deck;
     }
 
     const TAROT_DECK = buildTarotDeck();
 
-    // 暗号論的乱数による [0, max) 整数
     function randomInt(max) {
       const arr = new Uint32Array(1);
       const limit = Math.floor(0xffffffff / max) * max;
@@ -251,7 +345,6 @@
       return randomInt(2) === 1;
     }
 
-    // Fisher-Yates シャッフル
     function shuffleCopy(list) {
       const arr = list.slice();
       for (let i = arr.length - 1; i > 0; i--) {
@@ -269,9 +362,62 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getMinorLoveCopy(suitName, rankName, isReversed) {
+      const suit = SUIT_LOVE_META[suitName] || { label: suitName, upBase: "", revBase: "" };
+      const rank = MINOR_LOVE_RANKS[rankName] || { up: "", rev: "" };
+      const side = isReversed ? rank.rev : rank.up;
+      const base = isReversed ? suit.revBase : suit.upBase;
+      return `${suit.label}のラインで、${side}（${base}）`;
+    }
+
+    function buildYoutubeCopy(card, label, isReversed) {
+      const tone = POSITION_TONE[label] || "";
+      const posText = isReversed ? "逆位置" : "正位置";
+      const extra = EXTRA_LOVE_ROLE[label];
+
+      let core = "";
+      if (card.kind === "major") {
+        const entry = MAJOR_LOVE_YOUTUBE[card.name];
+        core = entry ? (isReversed ? entry.rev : entry.up) : (isReversed ? card.reversed : card.upright);
+      } else {
+        core = getMinorLoveCopy(card.suitName, card.rankName, isReversed);
+      }
+
+      if (extra) {
+        const actionLine = label === "アドバイスカード"
+          ? (isReversed ? "いまは無理に動かず、自分の心と境界線を整えることが最優先。" : "まずは小さな連絡ややさしい一言など、負担のない行動から。")
+          : (isReversed ? "表面の言葉より、相手が余裕をなくしている点に目を向けてみて。" : "言葉にされていない安心感や本音が、このカードに隠れています。");
+        return {
+          headline: `${extra.prefix} ${card.name}（${posText}）`,
+          summary: `${extra.lead} ${core}`,
+          detail: `${actionLine}（${isReversed ? card.reversed : card.upright}）`
+        };
+      }
+
+      return {
+        headline: `${card.name}（${posText}）`,
+        summary: `${tone} ${core}`,
+        detail: `${label}の空気：${isReversed ? card.reversed : card.upright}`
+      };
+    }
+
+    function buildOracleLoveCopy(pickedOracle) {
+      const entry = ORACLE_LOVE_YOUTUBE[pickedOracle.name];
+      if (entry) {
+        return {
+          meta: entry.headline,
+          body: `${entry.body} —— 今日のリーディングはここまで。あなたの恋にやさしい追い風が吹きますように。`
+        };
+      }
+      return {
+        meta: `オラクルからの恋のメッセージ：${pickedOracle.name}`,
+        body: `「${pickedOracle.message}」—— 恋に振り回されすぎず、あなたの心が心地よくいられる選択を味方につけてくださいね。`
+      };
+    }
+
     function svgBack(isOracle) {
-      const stroke = isOracle ? "#5eead4" : "#a78bfa";
-      const bg = isOracle ? "#13222b" : "#1d1830";
+      const stroke = isOracle ? "#5eead4" : "#f472b6";
+      const bg = isOracle ? "#13222b" : "#22162f";
       return `
         <svg viewBox="0 0 200 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <rect x="4" y="4" width="192" height="312" rx="14" fill="${bg}" stroke="${stroke}" stroke-width="2.5"/>
@@ -303,11 +449,11 @@
           <circle cx="100" cy="145" r="48" fill="${color}" fill-opacity="0.14" stroke="${color}" stroke-width="1.8"/>
           <text x="100" y="162" text-anchor="middle" fill="#ffffff" font-size="40" font-family="sans-serif">${escapeXml(card.glyph)}</text>
           <text x="100" y="242" text-anchor="middle" fill="#f5f3ff" font-size="12.5" font-weight="bold" font-family="sans-serif">${escapeXml(card.name.slice(0, 15))}</text>
-          <text x="100" y="264" text-anchor="middle" fill="#c4b5fd" font-size="11" font-family="sans-serif">TAROT</text>
+          <text x="100" y="264" text-anchor="middle" fill="#f9a8d4" font-size="11" font-family="sans-serif">LOVE TAROT</text>
         </svg>`;
     }
 
-    function createCardElement({ label, title, meta, body, frontSvg, backSvg, isReversed, isOracle }) {
+    function createCardElement({ label, meta, body, frontSvg, backSvg, isReversed, isOracle }) {
       const wrap = document.createElement("div");
       const capId = "cap-" + crypto.randomUUID();
       wrap.innerHTML = `
@@ -343,16 +489,14 @@
       const question = document.getElementById("question").value.trim();
       const banner = document.getElementById("theme-banner");
       if (question) {
-        banner.textContent = `テーマ：${question}`;
+        banner.textContent = `恋愛テーマ：${question}`;
         banner.style.display = "block";
       } else {
         banner.style.display = "none";
       }
 
-      const shuffledTarot = shuffleCopy(TAROT_DECK);
-      const pickedTarot = shuffledTarot.slice(0, 5);
-      const shuffledOracle = shuffleCopy(ORACLE_CARDS);
-      const pickedOracle = shuffledOracle[0];
+      const pickedTarot = shuffleCopy(TAROT_DECK).slice(0, 5);
+      const pickedOracle = shuffleCopy(ORACLE_CARDS)[0];
 
       const positions = [
         { label: "過去", card: pickedTarot[0] },
@@ -373,12 +517,11 @@
 
       for (const item of positions) {
         const isReversed = randomBool();
-        const orientation = isReversed ? "逆位置" : "正位置";
+        const copy = buildYoutubeCopy(item.card, item.label, isReversed);
         threeGrid.appendChild(createCardElement({
           label: item.label,
-          title: item.card.name,
-          meta: `${item.card.name}（${orientation}）`,
-          body: isReversed ? item.card.reversed : item.card.upright,
+          meta: copy.headline,
+          body: `${copy.summary} ${copy.detail}`,
           frontSvg: svgFrontTarot(item.card),
           backSvg: svgBack(false),
           isReversed,
@@ -388,12 +531,11 @@
 
       for (const item of extras) {
         const isReversed = randomBool();
-        const orientation = isReversed ? "逆位置" : "正位置";
+        const copy = buildYoutubeCopy(item.card, item.label, isReversed);
         extraGrid.appendChild(createCardElement({
           label: item.label,
-          title: item.card.name,
-          meta: `${item.card.name}（${orientation}）`,
-          body: isReversed ? item.card.reversed : item.card.upright,
+          meta: copy.headline,
+          body: `${copy.summary} ${copy.detail}`,
           frontSvg: svgFrontTarot(item.card),
           backSvg: svgBack(false),
           isReversed,
@@ -401,11 +543,11 @@
         }));
       }
 
+      const oracleCopy = buildOracleLoveCopy(pickedOracle);
       oracleGrid.appendChild(createCardElement({
         label: "オラクル",
-        title: pickedOracle.name,
-        meta: pickedOracle.name,
-        body: pickedOracle.message,
+        meta: oracleCopy.meta,
+        body: oracleCopy.body,
         frontSvg: svgFrontOracle(pickedOracle),
         backSvg: svgBack(true),
         isReversed: false,
