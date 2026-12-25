@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タロット＆オラクルリーディング（完全版）</title>
+  <style>
+    :root {
+      --bg: #111018;
+      --panel: #1b1927;
+      --border: #35314d;
+      --text: #f4f2fb;
+      --muted: #b3abcf;
+      --accent: #8b5cf6;
+      --oracle: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+      max-width: 1020px;
+      margin: 36px auto;
+      padding: 0 16px 72px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    .sub { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+    form {
+      background: var(--panel);
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    label { display: block; font-size: 0.92rem; color: #dcd4fa; }
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 13px;
+      margin-top: 8px;
+      border-radius: 9px;
+      border: 1px solid #49436b;
+      background: #111018;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    button {
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    button.secondary { background: #2c3548; }
+    .theme-banner {
+      margin-top: 22px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #191626;
+      border-left: 4px solid var(--accent);
+      color: #e9e3ff;
+      display: none;
+    }
+    .section-title {
+      margin: 28px 0 12px;
+      font-size: 1.05rem;
+      color: #dcd4fa;
+      border-bottom: 1px solid #2d2944;
+      padding-bottom: 6px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .label { text-align: center; font-size: 0.86rem; color: #c4bce6; margin-bottom: 6px; }
+
+    /* 3Dめくり */
+    .scene { perspective: 1100px; }
+    .card-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 8;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-3d.is-flipped { transform: rotateY(180deg); }
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .face-front { transform: rotateY(180deg); }
+    .face-front.is-reversed svg { transform: rotate(180deg); }
+
+    .caption {
+      margin-top: 10px;
+      background: var(--panel);
+      border: 1px solid #322e4a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .caption.visible { opacity: 1; transform: translateY(0); }
+    .meta { font-size: 0.88rem; font-weight: 700; color: #d8ceff; margin-bottom: 4px; }
+    .oracle-meta { color: #99f6e4; }
+    p { margin: 0; line-height: 1.65; font-size: 0.93rem; color: #e8e4f7; }
+  </style>
+</head>
+<body>
+  <h1>タロット＆オラクルリーディング</h1>
+  <div class="sub">全78枚タロット（過去・現在・未来＋補足＋アドバイス）＆ オラクルカード20枚｜クリックでめくる</div>
+
+  <form id="reading-form">
+    <label for="question">占いたいテーマ・質問（任意）</label>
+    <input id="question" name="question" type="text" placeholder="例：来月のプロジェクトの進め方、今の人間関係">
+    <div class="actions">
+      <button type="submit">山札をシャッフルして引く</button>
+      <button type="button" class="secondary" id="reveal-all" disabled>すべてめくる</button>
+    </div>
+  </form>
+
+  <div id="theme-banner" class="theme-banner"></div>
+
+  <div id="reading-area" style="display:none;">
+    <div class="section-title">3枚引き（過去・現在・未来）</div>
+    <div id="three-grid" class="grid-3"></div>
+
+    <div class="section-title">補足カード＆アドバイスカード</div>
+    <div id="extra-grid" class="grid-2"></div>
+
+    <div class="section-title">オラクルカード</div>
+    <div id="oracle-grid" class="grid-2"></div>
+  </div>
+
+  <script>
+    const MAJOR_ARCANA = [
+      ["0", "愚者 (The Fool)", "✦", "新しい始まり、自由、直感、未知への一歩。", "無計画、注意散漫、足元すくわれ注意。"],
+      ["I", "魔術師 (The Magician)", "∞", "創造力、実行力、スキルの発揮、好機。", "優柔不断、空回り、技巧に頼りすぎ。"],
+      ["II", "女教皇 (The High Priestess)", "☽", "洞察力、静観、内なる声、秘密。", "感情的、表面的な判断、孤立。"],
+      ["III", "女帝 (The Empress)", "✿", "豊かさ、愛情、育成、心地よさ。", "過保護、停滞、贅沢のしすぎ。"],
+      ["IV", "皇帝 (The Emperor)", "▣", "統率力、安定、責任、現実的な基盤。", "頑固、支配的、柔軟性の欠如。"],
+      ["V", "法王 (The Hierophant)", "☥", "伝統、助言、学び、信頼関係。", "形式ばる、盲信、常識にとらわれる。"],
+      ["VI", "恋人 (The Lovers)", "♡", "選択、調和、共感、魅力。", "迷い、不協和音、目先の快楽。"],
+      ["VII", "戦車 (The Chariot)", "▲", "前進、勝利、強い意志、突破力。", "暴走、焦り、方向性のズレ。"],
+      ["VIII", "力 (Strength)", "☀", "忍耐、優しさ、内なる強さ、受容。", "自信喪失、イライラ、無理な抑圧。"],
+      ["IX", "隠者 (The Hermit)", "✧", "探求、ひとり時間、助言、慎重さ。", "閉鎖的、現実逃避、孤立感。"],
+      ["X", "運命の輪 (The Wheel of Fortune)", "◎", "転機、チャンス、流れに乗る、好機。", "停滞、タイミングのズレ、想定外。"],
+      ["XI", "正義 (The Justice)", "⚖", "公平、バランス、決断、因果応報。", "偏り、不公平、優柔不断。"],
+      ["XII", "吊るされた男 (The Hanged Man)", "▽", "視点転換、待機、受容、学び。", "徒労、停滞、犠牲感。"],
+      ["XIII", "死神 (The Death)", "☾", "区切り、再生、手放し、変化。", "執着、変化への恐れ、引きずり。"],
+      ["XIV", "節制 (The Temperance)", "◈", "調和、調整、回復、中庸。", "極端、浪費、リズムの乱れ。"],
+      ["XV", "悪魔 (The Devil)", "⬟", "執着、誘惑、束縛、強い欲求。", "解放の兆し、依存からの脱却、誤解。"],
+      ["XVI", "塔 (The Tower)", "⚡", "急展開、気づき、刷新、崩壊と再構築。", "じわじわした変化、恐れ、回避。"],
+      ["XVII", "星 (The Star)", "★", "希望、癒やし、インスピレーション、見通し。", "落胆、理想が高すぎる、疲れ。"],
+      ["XVIII", "月 (The Moon)", "◐", "不安、曖昧さ、夢、潜在意識。", "誤解が解ける、霧が晴れる、現実直視。"],
+      ["XIX", "太陽 (The Sun)", "☼", "成功、祝福、明朗さ、活力。", "一時的な曇り、エネルギー不足、照れ隠し。"],
+      ["XX", "審判 (The Judgement)", "♪", "目覚め、再評価、復活、決着。", "後悔、決断の先延ばし、停滞。"],
+      ["XXI", "世界 (The World)", "◯", "完成、達成、統合、次のステージ。", "未完、あと一歩、マンネリ。"]
+    ];
+
+    const SUITS = [
+      ["ワンド (Wands)", "W", "#f59e0b", "情熱・行動", "停滞・空回り"],
+      ["カップ (Cups)", "C", "#38bdf8", "感情・縁", "過敏・すれ違い"],
+      ["ソード (Swords)", "S", "#cbd5e1", "思考・決断", "混乱・言葉の棘"],
+      ["ペンタクル (Pentacles)", "P", "#34d399", "現実・成果", "浪費・固執"]
+    ];
+
+    const RANKS = [
+      ["エース", "A", "芽生え・起点", "停滞・空振り"],
+      ["2", "2", "両立・選択", "迷い・不均衡"],
+      ["3", "3", "広がり・協力", "遅延・孤立"],
+      ["4", "4", "安定・休息", "閉塞・守りすぎ"],
+      ["5", "5", "摩擦・試練", "和解・立て直し"],
+      ["6", "6", "支援・循環", "見返り・不公平"],
+      ["7", "7", "防衛・粘り", "消耗・妥協"],
+      ["8", "8", "加速・集中", "焦り・空転"],
+      ["9", "9", "警戒・蓄積", "疑心・疲労"],
+      ["10", "10", "重責・到達", "限界・手放し"],
+      ["ペイジ", "Pg", "知らせ・好奇心", "未熟・気まぐれ"],
+      ["ナイト", "Kn", "突進・追求", "無鉄砲・短気"],
+      ["クイーン", "Qn", "成熟・受容", "感情的・依存"],
+      ["キング", "Kg", "統括・信頼", "独善・硬直"]
+    ];
+
+    const ORACLE_CARDS = [
+      { name: "静寂の湖面", glyph: "≈", message: "今は答えを急がず、水面が落ち着くのを待つと本質が見えます。" },
+      { name: "夜明けのコンパス", glyph: " Compass", message: "完璧な地図がなくても、最初の1度だけ北へ合わせて歩き出しましょう。" },
+      { name: "古い鍵", glyph: "⚷", message: "すでに持っている経験や人脈の中に、今回の突破口があります。" },
+      { name: "風に乗る種", glyph: "❀", message: "手放したものは消えるのではなく、別の場所で芽吹く準備をしています。" },
+      { name: "灯台の光", glyph: "☀", message: "周囲を照らそうとしすぎず、自分の足元を照らすことで道標になります。" },
+      { name: "鏡の泉", glyph: "◈", message: "外側の出来事は、今のあなたが大切にしたい価値観を映しています。" },
+      { name: "木漏れ日のベンチ", glyph: "❦", message: "休むことは後退ではありません。回復も立派な進行です。" },
+      { name: "共鳴する鐘", glyph: "♪", message: "無理に合わせるより、心地よいリズムを刻む相手と歩調を合わせましょう。" },
+      { name: "砂時計の余白", glyph: "⌛", message: "期限よりも「納得感」を優先してよいタイミングです。" },
+      { name: "翡翠の橋", glyph: "⇄", message: "対立しているように見える二つの要素は、橋渡しできます。" },
+      { name: "深海の真珠", glyph: "◉", message: "目立たない努力や我慢が、あとから確かな価値に変わります。" },
+      { name: "渡り鳥の隊列", glyph: "≫", message: "ひとりで抱え込まず、役割を分担すると一気に進みます。" },
+      { name: "雨上がりの虹", glyph: "⌒", message: "痛みを伴った出来事のあとに、新しい視点が定着します。" },
+      { name: "琥珀の記憶", glyph: "❖", message: "過去の成功パターンを一度棚卸しし、今の自分用に更新しましょう。" },
+      { name: "双子の炎", glyph: "✦", message: "本音と行動が一致したとき、迷いは自然と消えていきます。" },
+      { name: "石畳の道標", glyph: "♯", message: "派手な裏技より、毎日続けられる小さなルールが勝ちます。" },
+      { name: "星屑の羅針盤", glyph: "★", message: "直感の違和感は無視しないで。小さなサインをメモしておきましょう。" },
+      { name: "芽吹く苔", glyph: "✿", message: "条件が厳しく見えても、生命力は静かに育っています。" },
+      { name: "銀の糸車", glyph: "◎", message: "点在していた出来事や会話が、あとで一本の線につながります。" },
+      { name: "開かれた扉", glyph: "▯", message: "「断る」「選ぶ」という主体的な決断が、次の扉を開きます。" }
+    ];
+
+    function buildTarotDeck() {
+      const deck = [];
+      for (const [num, name, glyph, upright, reversed] of MAJOR_ARCANA) {
+        deck.push({ kind: "major", badge: num, glyph, accent: "#c084fc", name, upright, reversed });
+      }
+      for (const [suitName, code, color, suitUp, suitRev] of SUITS) {
+        for (const [rankName, shortRank, rankUp, rankRev] of RANKS) {
+          deck.push({
+            kind: "minor",
+            badge: `${code}-${shortRank}`,
+            glyph: code,
+            accent: color,
+            name: `${suitName}の${rankName}`,
+            upright: `${rankUp}。${suitUp}のテーマが噛み合う。`,
+            reversed: `${rankRev}。${suitRev}に注意が必要。`
+          });
+        }
+      }
+      return deck; // 全78枚
+    }
+
+    const TAROT_DECK = buildTarotDeck();
+
+    // 暗号論的乱数による [0, max) 整数
+    function randomInt(max) {
+      const arr = new Uint32Array(1);
+      const limit = Math.floor(0xffffffff / max) * max;
+      let val;
+      do {
+        crypto.getRandomValues(arr);
+        val = arr[0];
+      } while (val >= limit);
+      return val % max;
+    }
+
+    function randomBool() {
+      return randomInt(2) === 1;
+    }
+
+    // Fisher-Yates シャッフル
+    function shuffleCopy(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = randomInt(i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function svgBack(isOracle) {
+      const stroke = isOracle ? "#5eead4" : "#a78bfa";
+      const bg = isOracle ? "#13222b" : "#1d1830";
+      return `
+        <svg viewBox="0 0 200 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="192" height="312" rx="14" fill="${bg}" stroke="${stroke}" stroke-width="2.5"/>
+          <rect x="14" y="14" width="172" height="292" rx="10" fill="none" stroke="${stroke}" stroke-opacity="0.45" stroke-dasharray="6 4"/>
+          <circle cx="100" cy="160" r="46" fill="none" stroke="${stroke}" stroke-width="1.8"/>
+          <polygon points="100,98 118,142 162,160 118,178 100,222 82,178 38,160 82,142" fill="${stroke}" fill-opacity="0.22" stroke="${stroke}" stroke-width="1.5"/>
+          <circle cx="100" cy="160" r="8" fill="${stroke}"/>
+        </svg>`;
+    }
+
+    function svgFrontOracle(card) {
+      return `
+        <svg viewBox="0 0 200 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="192" height="312" rx="14" fill="#162733" stroke="#5eead4" stroke-width="2.5"/>
+          <circle cx="100" cy="135" r="54" fill="#5eead4" fill-opacity="0.12" stroke="#5eead4" stroke-width="1.5"/>
+          <text x="100" y="148" text-anchor="middle" fill="#99f6e4" font-size="38" font-family="sans-serif">${escapeXml(card.glyph.trim())}</text>
+          <text x="100" y="235" text-anchor="middle" fill="#f0fdfa" font-size="15" font-weight="bold" font-family="sans-serif">${escapeXml(card.name)}</text>
+          <text x="100" y="262" text-anchor="middle" fill="#5eead4" font-size="11" font-family="sans-serif">ORACLE</text>
+        </svg>`;
+    }
+
+    function svgFrontTarot(card) {
+      const color = card.accent;
+      return `
+        <svg viewBox="0 0 200 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="192" height="312" rx="14" fill="#1b1829" stroke="${color}" stroke-width="2.5"/>
+          <rect x="14" y="14" width="172" height="292" rx="10" fill="none" stroke="${color}" stroke-opacity="0.35"/>
+          <text x="100" y="44" text-anchor="middle" fill="${color}" font-size="14" font-weight="bold" font-family="sans-serif">${escapeXml(card.badge)}</text>
+          <circle cx="100" cy="145" r="48" fill="${color}" fill-opacity="0.14" stroke="${color}" stroke-width="1.8"/>
+          <text x="100" y="162" text-anchor="middle" fill="#ffffff" font-size="40" font-family="sans-serif">${escapeXml(card.glyph)}</text>
+          <text x="100" y="242" text-anchor="middle" fill="#f5f3ff" font-size="12.5" font-weight="bold" font-family="sans-serif">${escapeXml(card.name.slice(0, 15))}</text>
+          <text x="100" y="264" text-anchor="middle" fill="#c4b5fd" font-size="11" font-family="sans-serif">TAROT</text>
+        </svg>`;
+    }
+
+    function createCardElement({ label, title, meta, body, frontSvg, backSvg, isReversed, isOracle }) {
+      const wrap = document.createElement("div");
+      const capId = "cap-" + crypto.randomUUID();
+      wrap.innerHTML = `
+        <div class="label">${escapeXml(label)}</div>
+        <div class="scene">
+          <div class="card-3d" role="button" tabindex="0" aria-label="${escapeXml(label)}をめくる">
+            <div class="face face-back">${backSvg}</div>
+            <div class="face face-front ${isReversed ? "is-reversed" : ""}">${frontSvg}</div>
+          </div>
+        </div>
+        <div class="caption" id="${capId}">
+          <div class="meta ${isOracle ? "oracle-meta" : ""}">${escapeXml(meta)}</div>
+          <p>${escapeXml(body)}</p>
+        </div>
+      `;
+      const card = wrap.querySelector(".card-3d");
+      const cap = wrap.querySelector(".caption");
+      const toggle = () => {
+        card.classList.toggle("is-flipped");
+        cap.classList.toggle("visible", card.classList.contains("is-flipped"));
+      };
+      card.addEventListener("click", toggle);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+      return wrap;
+    }
+
+    function runReading() {
+      const question = document.getElementById("question").value.trim();
+      const banner = document.getElementById("theme-banner");
+      if (question) {
+        banner.textContent = `テーマ：${question}`;
+        banner.style.display = "block";
+      } else {
+        banner.style.display = "none";
+      }
+
+      const shuffledTarot = shuffleCopy(TAROT_DECK);
+      const pickedTarot = shuffledTarot.slice(0, 5);
+      const shuffledOracle = shuffleCopy(ORACLE_CARDS);
+      const pickedOracle = shuffledOracle[0];
+
+      const positions = [
+        { label: "過去", card: pickedTarot[0] },
+        { label: "現在", card: pickedTarot[1] },
+        { label: "未来", card: pickedTarot[2] }
+      ];
+      const extras = [
+        { label: "補足カード", card: pickedTarot[3] },
+        { label: "アドバイスカード", card: pickedTarot[4] }
+      ];
+
+      const threeGrid = document.getElementById("three-grid");
+      const extraGrid = document.getElementById("extra-grid");
+      const oracleGrid = document.getElementById("oracle-grid");
+      threeGrid.innerHTML = "";
+      extraGrid.innerHTML = "";
+      oracleGrid.innerHTML = "";
+
+      for (const item of positions) {
+        const isReversed = randomBool();
+        const orientation = isReversed ? "逆位置" : "正位置";
+        threeGrid.appendChild(createCardElement({
+          label: item.label,
+          title: item.card.name,
+          meta: `${item.card.name}（${orientation}）`,
+          body: isReversed ? item.card.reversed : item.card.upright,
+          frontSvg: svgFrontTarot(item.card),
+          backSvg: svgBack(false),
+          isReversed,
+          isOracle: false
+        }));
+      }
+
+      for (const item of extras) {
+        const isReversed = randomBool();
+        const orientation = isReversed ? "逆位置" : "正位置";
+        extraGrid.appendChild(createCardElement({
+          label: item.label,
+          title: item.card.name,
+          meta: `${item.card.name}（${orientation}）`,
+          body: isReversed ? item.card.reversed : item.card.upright,
+          frontSvg: svgFrontTarot(item.card),
+          backSvg: svgBack(false),
+          isReversed,
+          isOracle: false
+        }));
+      }
+
+      oracleGrid.appendChild(createCardElement({
+        label: "オラクル",
+        title: pickedOracle.name,
+        meta: pickedOracle.name,
+        body: pickedOracle.message,
+        frontSvg: svgFrontOracle(pickedOracle),
+        backSvg: svgBack(true),
+        isReversed: false,
+        isOracle: true
+      }));
+
+      document.getElementById("reading-area").style.display = "block";
+      document.getElementById("reveal-all").disabled = false;
+    }
+
+    document.getElementById("reading-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runReading();
+    });
+
+    document.getElementById("reveal-all").addEventListener("click", () => {
+      document.querySelectorAll(".card-3d").forEach((card, idx) => {
+        setTimeout(() => {
+          card.classList.add("is-flipped");
+          const cap = card.closest("div").parentElement.querySelector(".caption");
+          if (cap) cap.classList.add("visible");
+        }, idx * 120);
+      });
+    });
+  </script>
+</body>
+</html>
